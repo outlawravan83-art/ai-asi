@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>RAVAN AI ASI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#fff;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:600px;padding:24px}
+h1{text-align:center;letter-spacing:3px}
+.sub{text-align:center;color:#8da4c3}
+.status{text-align:center;color:#4ade80;margin:25px}
+#chat{
+ height:55vh;overflow-y:auto;
+ background:#182438;border-radius:16px;padding:15px;
+}
+.msg{padding:12px;margin:10px 0;border-radius:12px;
+ background:#263750;overflow-wrap:anywhere}
+.user{background:#164e63}
+.controls{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;padding:14px;border:0;
+ border-radius:10px;font-size:16px}
+button{padding:13px;border:0;border-radius:10px;
+ background:#2563eb;color:white;font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>RAVAN AI ASI</h1>
+<div class="sub">Artificial Super Intelligence</div>
+<div class="status">● SYSTEM ONLINE</div>
+<div id="chat">
+<div class="msg">Привет! Я RAVAN AI. Начнём наше общение.</div>
+</div>
+<div class="controls">
+<input id="message" placeholder="Напиши сообщение...">
+<button onclick="send()">➤</button>
+<button onclick="speak()">🎙</button>
+</div>
+</div>
+<script>
+function send(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ add(value,'user');
+ input.value='';
+ add('Сообщение принято. Интеллектуальное ядро пока не подключено.','ai');
+}
+function add(text,type){
+ const el=document.createElement('div');
+ el.className='msg '+(type==='user'?'user':'');
+ el.textContent=text;
+ document.getElementById('chat').appendChild(el);
+}
+function speak(){
+ if(!('webkitSpeechRecognition' in window)){
+ add('Голосовой ввод не поддерживается этим браузером.','ai');
+ return;
+ }
+ const recognition=new webkitSpeechRecognition();
+ recognition.lang='ru-RU';
+ recognition.onresult=e=>{
+ document.getElementById('message').value=
+ e.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
